@@ -44,7 +44,7 @@
       });
     }
     tabs.forEach(function(t,i){
-      t.addEventListener('click',function(){sel(t)});
+      t.addEventListener('click',function(){sel(t);if(window.innerWidth<=640){var pn=d.getElementById(t.getAttribute('aria-controls'));var y=pn.getBoundingClientRect().top+window.scrollY-104;window.scrollTo({top:y,behavior:'smooth'})}});
       t.addEventListener('keydown',function(e){
         var k=e.key,n=null;
         if(k==='ArrowDown'||k==='ArrowRight')n=tabs[(i+1)%tabs.length];
